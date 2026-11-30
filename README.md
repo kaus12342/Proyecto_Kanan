@@ -983,3 +983,4 @@ y volver a instalarla.
 - Sincronizar contenido entre varias comunidades con un servidor central.
 - Traducir la interfaz a lenguas locales.
 # Proyecto_Kanan
+# Proyecto_Kanan
