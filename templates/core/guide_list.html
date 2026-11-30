@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load core_tags %}
+
+{% block title %}Búsqueda rápida · Kanán{% endblock %}
+
+{% block content %}
+  <h1 class="sr-only">Guías de emergencia</h1>
+
+  <div class="results-head">
+    <a class="icon-button" href="{% url 'core:dashboard' %}" aria-label="Volver al inicio">
+      {% icon "arrow-left" %}
+    </a>
+
+    <form class="search-box" action="{% url 'core:guide_list' %}" method="get" role="search" id="guideSearchForm">
+      <span class="search-box__icon">{% icon "search" %}</span>
+      <label class="sr-only" for="guideSearch">Buscar una guía</label>
+      <input class="search-box__input" id="guideSearch" name="q" type="search"
+             value="{{ query }}" placeholder="¿Qué situación enfrentas? (Ej. alacrán…)"
+             autocomplete="off" autocapitalize="none" spellcheck="false"
+             aria-controls="guideGrid" aria-describedby="guideCount">
+      <button class="search-box__clear" type="button" id="guideSearchClear" aria-label="Limpiar búsqueda" {% if not query %}hidden{% endif %}>
+        {% icon "x" "icon icon--sm" %}
+      </button>
+    </form>
+  </div>
+
+  <div class="results-telemetry">
+    <span class="results-telemetry__left">
+      <span class="dot" aria-hidden="true"></span>
+      <strong id="guideCount">{{ result_count }} guía{{ result_count|pluralize:"s" }} encontrada{{ result_count|pluralize:"s" }}</strong>
+      <span>· Búsqueda local</span>
+    </span>
+  </div>
+
+  <div class="chips chips--filters" aria-label="Filtrar por categoría">
+    <a class="chip{% if not active_category %} chip--active{% endif %}" href="{% url 'core:guide_list' %}{% if query %}?q={{ query|urlencode }}{% endif %}" data-filter="">
+      Todas
+    </a>
+    {% for category in categories %}
+      <a class="chip{% if active_category.slug == category.slug %} chip--active{% endif %}"
+         href="{% url 'core:guide_list' %}?categoria={{ category.slug }}{% if query %}&q={{ query|urlencode }}{% endif %}"
+         data-filter="{{ category.slug }}">
+        {% icon category.icon "icon icon--xs" %} {{ category.name }}
+      </a>
+    {% endfor %}
+  </div>
+
+  <section class="guide-grid" id="guideGrid" aria-label="Resultados">
+    {% for guide in guides %}
+      {% include "partials/guide_card.html" with guide=guide %}
+    {% endfor %}
+  </section>
+
+  <div class="empty-state" id="guideEmpty" {% if result_count %}hidden{% endif %}>
+    <span class="empty-state__icon">{% icon "search" "icon icon--xl" %}</span>
+    <h2>No encontramos esa situación</h2>
+    <p>Prueba con otra palabra: <strong>alacrán</strong>, <strong>sangrado</strong>, <strong>inundación</strong> o <strong>RCP</strong>.</p>
+    <a class="btn btn--ghost" href="{% url 'core:guide_list' %}">Ver todas las guías</a>
+  </div>
+
+  <section aria-labelledby="quickTitle">
+    <div class="section-head">
+      <h2 id="quickTitle">Accesos directos rápidos</h2>
+      <span class="section-head__meta">Sugeridos</span>
+    </div>
+    <div class="chips">
+      <a class="chip" href="{% url 'core:guide_list' %}?q=hemorragia"><span class="chip__dot" aria-hidden="true"></span> Hemorragia</a>
+      <a class="chip" href="{% url 'core:guide_list' %}?q=inundacion"><span class="chip__dot" aria-hidden="true"></span> Inundación</a>
+      <a class="chip" href="{% url 'core:guide_list' %}?q=atragantamiento"><span class="chip__dot chip__dot--olive" aria-hidden="true"></span> Heimlich</a>
+      <a class="chip" href="{% url 'core:directory' %}"><span class="chip__dot chip__dot--amber" aria-hidden="true"></span> Refugios</a>
+    </div>
+  </section>
+
+  <div class="inline-note">
+    {% icon "database" "icon icon--sm" %}
+    <p><strong>Búsqueda indexada en tu dispositivo.</strong> El índice viaja en la app y se consulta desde la memoria local: funciona al 100 % sin señal celular ni WiFi.</p>
+  </div>
+{% endblock %}

@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+{% load core_tags humanize %}
+
+{% block title %}{{ guide.title }} · Kanán{% endblock %}
+
+{% block content %}
+  <div class="page-head page-head--guide">
+    <a class="back-link" href="{% url 'core:dashboard' %}">
+      {% icon "arrow-left" "icon icon--sm" %} Volver al dashboard
+    </a>
+
+    <header class="guide-hero accent-{{ guide.category.accent }}">
+      <div class="guide-hero__tags">
+        <span class="tag tag--red">
+          {% icon "clock" "icon icon--xs" %} {{ guide.get_kind_display }} · Sin internet
+        </span>
+      </div>
+      <h1>{{ guide.title }}{% if guide.subtitle %}<span>{{ guide.subtitle }}</span>{% endif %}</h1>
+      <p>{{ guide.summary }}</p>
+      <div class="guide-hero__meta">
+        <span>{{ guide.category.name }}</span>
+        <span>{{ guide.risk_label }}</span>
+        <span>{% icon "list-checks" "icon icon--xs" %} {{ guide.steps.count }} pasos</span>
+        <span>{% icon "clock" "icon icon--xs" %} Actualizada {{ guide.updated_at|naturaltime_short }}</span>
+      </div>
+    </header>
+  </div>
+
+  {% if guide.critical_note %}
+    <aside class="critical-note critical-note--{{ guide.risk }}" role="note">
+      <span class="critical-note__icon">
+        {% if guide.risk == "critical" %}{% icon "alert-triangle" %}{% else %}{% icon "info" %}{% endif %}
+      </span>
+      <div>
+        <strong>{% if guide.risk == "critical" %}Ventana crítica de reacción{% else %}Antes de empezar{% endif %}</strong>
+        <p>{{ guide.critical_note|rich }}</p>
+      </div>
+    </aside>
+  {% endif %}
+
+  {% if phases %}
+    <nav class="phase-tabs" aria-label="Fases de la contingencia">
+      {% for phase in phases %}
+        <a class="phase-tab{% if phase == active_phase %} phase-tab--active{% endif %}"
+           href="{% url 'core:guide_detail' guide.slug %}?fase={{ phase.slug }}"
+           data-phase-tab="{{ phase.slug }}"
+           {% if phase == active_phase %}aria-current="true"{% endif %}>
+          <span class="phase-tab__num">{{ forloop.counter }}</span>
+          <span class="phase-tab__label">{{ phase.label }}</span>
+          <span class="phase-tab__hint">{{ phase.short_label }}</span>
+        </a>
+      {% endfor %}
+    </nav>
+  {% endif %}
+
+  {% if step_total %}
+    <section class="guide-progress"
+             id="guideProgress"
+             data-guide="{{ guide.slug }}"
+             data-total="{{ step_total }}"
+             aria-label="Progreso de la guía">
+      <div class="guide-progress__info">
+        <strong id="progressText">0 de {{ step_total }} pasos</strong>
+        <span>Marca cada paso al completarlo. Se guarda en este dispositivo.</span>
+      </div>
+      <div class="guide-progress__bar" aria-hidden="true"><i id="progressBar"></i></div>
+      <button class="guide-progress__reset" type="button" id="resetChecklist" hidden>Reiniciar</button>
+    </section>
+  {% endif %}
+
+  <div class="steps" id="stepsContainer">
+    {% for phase, steps in grouped_steps %}
+      <section class="phase-group"
+               data-phase="{{ phase.slug|default:'' }}"
+               {% if phase and phase != active_phase %}hidden{% endif %}>
+        {% if phase %}
+          <h2 class="phase-heading">{{ phase.label }} <span>{{ steps|length }} pasos</span></h2>
+        {% endif %}
+
+        {% for step in steps %}
+          <article class="step-card{% if step.is_critical %} step-card--critical{% endif %}" data-step-card>
+            <div class="step-card__head">
+              <span class="step-card__number">{{ forloop.counter|stringformat:"02d" }}</span>
+              <div class="step-card__title">
+                {% if step.kicker %}<span class="step-card__kicker">{{ step.kicker }}</span>{% endif %}
+                <h3>{{ step.title }}</h3>
+              </div>
+              <span class="step-card__icon{% if step.is_critical %} step-card__icon--critical{% endif %}">
+                {% icon step.icon %}
+              </span>
+            </div>
+
+            <div class="step-card__body">{{ step.body|rich }}</div>
+
+            {% if step.confirm_label %}
+              <label class="check-row" for="step-{{ step.pk }}">
+                <input class="check-row__input" id="step-{{ step.pk }}" type="checkbox"
+                       data-step-id="{{ step.pk }}" data-guide="{{ guide.slug }}">
+                <span class="check-row__box" aria-hidden="true">{% icon "check" "icon icon--sm" %}</span>
+                <span class="check-row__label">{{ step.confirm_label }}</span>
+              </label>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </section>
+    {% endfor %}
+  </div>
+
+  {% if guide.symptoms.all %}
+    <section class="symptom-card" aria-labelledby="symptomsTitle">
+      <div class="symptom-card__head">
+        <span class="symptom-card__icon">{% icon "siren" %}</span>
+        <div>
+          <h2 id="symptomsTitle">Signos de alarma y enlace médico</h2>
+          <p>Si aparece cualquiera de estas señales, llama de inmediato.</p>
+        </div>
+      </div>
+      <ul class="symptom-list">
+        {% for symptom in guide.symptoms.all %}
+          <li>{% icon "alert-triangle" "icon icon--sm" %}<span>{{ symptom.text }}</span></li>
+        {% endfor %}
+      </ul>
+      <a class="btn btn--red btn--full" href="tel:{{ call_number|digits }}">
+        {% icon "phone-call" "icon icon--sm" %} Llamar a urgencias ({{ call_number }})
+      </a>
+    </section>
+  {% endif %}
+
+  {% if guide.warnings.all %}
+    <section class="never-card" aria-labelledby="neverTitle">
+      <div class="never-card__head">
+        <span class="never-card__icon">{% icon "ban" %}</span>
+        <div>
+          <h2 id="neverTitle">Lo que nunca debes hacer</h2>
+          <p>Prácticas desmentidas que causan necrosis y complicaciones.</p>
+        </div>
+      </div>
+      <ul class="never-list">
+        {% for warning in guide.warnings.all %}
+          <li>{% icon "x" "icon icon--sm" %}<span>{{ warning.text }}</span></li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  {% if guide.antidote_title %}
+    <aside class="antidote-card" aria-labelledby="antidoteTitle">
+      <div class="antidote-card__head">
+        <span class="antidote-card__label">{% icon "syringe" "icon icon--sm" %} Antídoto específico</span>
+        {% if guide.antidote_stock %}
+          <span class="tag tag--green">{{ guide.antidote_stock }}</span>
+        {% endif %}
+      </div>
+      <h2 id="antidoteTitle">{{ guide.antidote_title }}</h2>
+      {% if guide.antidote_note %}<p>{{ guide.antidote_note|rich }}</p>{% endif %}
+
+      {% if guide.antidote_contact %}
+        <div class="antidote-place">
+          <span class="antidote-place__icon">{% icon "hospital" "icon icon--lg" %}</span>
+          <div>
+            <strong>{{ guide.antidote_contact.name }}</strong>
+            <span>
+              {% if guide.antidote_contact.distance %}Distancia: {{ guide.antidote_contact.distance }} · {% endif %}
+              {{ guide.antidote_contact.hours|default:"Horario no especificado" }}
+            </span>
+          </div>
+        </div>
+        <div class="antidote-card__actions">
+          <a class="btn btn--green btn--full" href="tel:{{ guide.antidote_contact.tel }}">
+            {% icon "phone" "icon icon--sm" %} Llamar {{ guide.antidote_contact.phone }}
+          </a>
+          <a class="btn btn--ghost btn--full" href="{% url 'core:directory' %}#contacto-{{ guide.antidote_contact.pk }}">
+            {% icon "phone" "icon icon--sm" %} Ver en el directorio offline
+          </a>
+        </div>
+      {% endif %}
+    </aside>
+  {% endif %}
+
+  <section class="call-cta" aria-label="Llamada de emergencia">
+    <a class="btn btn--red btn--full btn--xl" href="tel:{{ call_number|digits }}">
+      {% icon "phone-call" "icon icon--lg" %} {{ call_label }}
+    </a>
+    <p>La llamada usa la red celular de voz, no datos ni internet.</p>
+  </section>
+
+  {% if related_guides %}
+    <section aria-labelledby="relatedTitle">
+      <div class="section-head">
+        <h2 id="relatedTitle">Otras guías relacionadas</h2>
+        <a class="section-head__link" href="{% url 'core:guide_list' %}?categoria={{ guide.category.slug }}">Ver todas</a>
+      </div>
+      <div class="guide-grid guide-grid--related">
+        {% for related in related_guides %}
+          {% include "partials/guide_card.html" with guide=related %}
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  <aside class="disclaimer">
+    {% icon "info" "icon icon--sm" %}
+    <p>Esta guía es material educativo y no sustituye la valoración de personal de salud. Ante cualquier duda o si la persona empeora, llama al 911.</p>
+  </aside>
+{% endblock %}

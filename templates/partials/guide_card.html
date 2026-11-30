@@ -1,0 +1,22 @@
+{% load core_tags %}<article class="guide-card accent-{{ guide.category.accent }}"
+         data-guide
+         data-category="{{ guide.category.slug }}"
+         data-search="{{ guide.title }} {{ guide.subtitle }} {{ guide.summary }} {{ guide.keywords }} {{ guide.category.name }}">
+  <a class="guide-card__link" href="{{ guide.get_absolute_url }}">
+    <div class="guide-card__top">
+      <span class="tag tag--{{ guide.category.accent }}">{{ guide.category.name }}</span>
+      <span class="risk risk--{{ guide.risk }}">{{ guide.risk_label }}</span>
+    </div>
+    <div class="guide-card__body">
+      <span class="guide-card__icon">{% icon guide.icon "icon icon--lg" %}</span>
+      <div class="guide-card__copy">
+        <h3>{{ guide.title }}{% if guide.subtitle %} <span>({{ guide.subtitle }})</span>{% endif %}</h3>
+        <p class="guide-card__summary">{{ guide.summary }}</p>
+      </div>
+    </div>
+    <div class="guide-card__foot">
+      <span>{{ guide.steps.count }} pasos · {{ guide.get_kind_display }}</span>
+      <span class="guide-card__cta">Ver guía {% icon "arrow-right" "icon icon--sm" %}</span>
+    </div>
+  </a>
+</article>

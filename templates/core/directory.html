@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% load core_tags %}
+
+{% block title %}Directorio local · Kanán{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <a class="back-link" href="{% url 'core:dashboard' %}">
+      {% icon "arrow-left" "icon icon--sm" %} Volver al inicio
+    </a>
+    <p class="eyebrow">Comunidad Centro-Sur</p>
+    <h1>Directorio local</h1>
+    <p class="page-head__lead">Números verificados para llamar con un toque, incluso sin datos.</p>
+  </div>
+
+  <div class="inline-note">
+    {% icon "signal" "icon icon--sm" %}
+    <p><strong>Llamada directa sin internet.</strong> La voz celular sigue funcionando cuando los datos colapsan. Los números se guardan en tu dispositivo.</p>
+  </div>
+
+  <section class="directory-tools" aria-label="Buscar contacto">
+    <div class="search-box search-box--compact">
+      <span class="search-box__icon">{% icon "search" %}</span>
+      <label class="sr-only" for="contactSearch">Buscar contacto</label>
+      <input class="search-box__input" id="contactSearch" type="search"
+             placeholder="Buscar: clínica, bomberos, fauna…"
+             autocomplete="off" spellcheck="false" aria-controls="contactList">
+      <button class="search-box__clear" type="button" id="contactSearchClear" aria-label="Limpiar búsqueda" hidden>
+        {% icon "x" "icon icon--sm" %}
+      </button>
+    </div>
+    <div class="results-meta">
+      <span id="contactCount"><strong>{{ contacts|length }}</strong> contactos</span>
+      <span class="results-meta__offline">{% icon "phone" "icon icon--xs" %} 1 TOQUE</span>
+    </div>
+  </section>
+
+  <section class="contact-list" id="contactList" aria-label="Contactos de emergencia">
+    {% for contact in contacts %}
+      <article class="contact-card accent-{{ contact.accent }}" id="contacto-{{ contact.pk }}" data-contact
+               data-search="{{ contact.name }} {{ contact.role }} {{ contact.description }} {{ contact.phone }} {{ contact.tag }}">
+        <div class="contact-card__head">
+          <span class="contact-card__icon">{% icon contact.icon "icon icon--lg" %}</span>
+          <div class="contact-card__title">
+            {% if contact.tag %}<span class="tag tag--{{ contact.accent }}">{{ contact.tag }}</span>{% endif %}
+            <h2>{{ contact.name }}</h2>
+            <p>{{ contact.role }}</p>
+          </div>
+          <span class="contact-card__index">{{ forloop.counter|stringformat:"02d" }}</span>
+        </div>
+
+        <p class="contact-card__desc">{{ contact.description }}</p>
+
+        <div class="contact-card__meta">
+          {% if contact.hours %}
+            <span>{% icon "clock" "icon icon--xs" %} {{ contact.hours }}</span>
+          {% endif %}
+          {% if contact.distance %}
+            <span>{% icon "map-pin" "icon icon--xs" %} {{ contact.distance }}</span>
+          {% endif %}
+          {% if contact.available_24h %}
+            <span class="contact-card__open">{% icon "check-circle" "icon icon--xs" %} 24 h</span>
+          {% endif %}
+        </div>
+
+        <a class="btn btn--call btn--full" href="tel:{{ contact.tel }}" data-phone-link>
+          {% icon "phone-call" "icon icon--sm" %} Llamar al {{ contact.phone }}
+        </a>
+      </article>
+    {% endfor %}
+
+    <div class="empty-state" id="contactEmpty" hidden>
+      <span class="empty-state__icon">{% icon "search" "icon icon--xl" %}</span>
+      <h2>Sin coincidencias</h2>
+      <p>Prueba con “clínica”, “bomberos” o “protección civil”.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="sheltersTitle">
+    <div class="section-head">
+      <h2 id="sheltersTitle">Refugios y puntos de reunión</h2>
+      <span class="section-head__meta">{{ shelters|length }} puntos</span>
+    </div>
+    <div class="shelter-list">
+      {% for shelter in shelters %}
+        <article class="shelter-card">
+          <div class="shelter-card__head">
+            <span class="shelter-card__icon">{% icon "home" "icon icon--lg" %}</span>
+            <div>
+              <h3>{{ shelter.name }}</h3>
+              <p>{{ shelter.address }}</p>
+            </div>
+            <span class="tag {% if shelter.is_open %}tag--green{% else %}tag--slate{% endif %}">
+              {% if shelter.is_open %}ABIERTO{% else %}CERRADO{% endif %}
+            </span>
+          </div>
+          <div class="shelter-card__meta">
+            {% if shelter.elevation %}<span>{% icon "waves" "icon icon--xs" %} Elevación {{ shelter.elevation }}</span>{% endif %}
+            {% if shelter.distance %}<span>{% icon "map-pin" "icon icon--xs" %} {{ shelter.distance }}</span>{% endif %}
+          </div>
+          {% if shelter.notes %}<p class="shelter-card__notes">{{ shelter.notes }}</p>{% endif %}
+        </article>
+      {% empty %}
+        <p class="muted">Aún no hay refugios registrados. Agrega los puntos de reunión de tu comunidad desde el panel de administración.</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="explain-card">
+    <div class="explain-card__head">
+      {% icon "cloud-off" "icon icon--lg" %}
+      <h2>¿Por qué funciona sin internet?</h2>
+    </div>
+    <p>El service worker guarda las páginas, los números y las guías en el almacenamiento local del navegador. Las llamadas no viajan por internet: usan la red celular de voz, que suele seguir operativa cuando WhatsApp y las apps de datos se saturan.</p>
+    <ul class="check-list">
+      <li>{% icon "check" "icon icon--xs" %} Cero consumo de datos al consultar</li>
+      <li>{% icon "check" "icon icon--xs" %} Latencia local, sin esperar al servidor</li>
+      <li>{% icon "check" "icon icon--xs" %} Funciona con el modo avión activado</li>
+    </ul>
+  </section>
+
+  <div class="disclaimer">
+    {% icon "info" "icon icon--sm" %}
+    <p>Los números y horarios se administran desde el panel de contenido. Verifica que estén actualizados para tu comunidad antes de difundir la app.</p>
+  </div>
+
+  <section class="call-cta">
+    <a class="btn btn--red btn--full btn--xl" href="tel:{{ primary_line.tel|default:'911' }}">
+      {% icon "phone-call" "icon icon--lg" %} Llamar al {{ primary_line.number|default:"911" }}
+    </a>
+    <p>Emergencia nacional · red celular de voz</p>
+  </section>
+{% endblock %}

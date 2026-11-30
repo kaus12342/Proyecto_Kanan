@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% load core_tags humanize %}
+
+{% block title %}Centro offline · Kanán{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <a class="back-link" href="{% url 'core:dashboard' %}">
+      {% icon "arrow-left" "icon icon--sm" %} Volver al inicio
+    </a>
+    <p class="eyebrow">Respaldo local · service worker</p>
+    <h1>Centro offline</h1>
+    <p class="page-head__lead">Descarga las guías y el directorio una vez. Después, todo funciona aunque no haya señal.</p>
+  </div>
+
+  <section class="offline-hero" aria-labelledby="offlineStatusTitle">
+    <div class="cache-ring" id="cacheRing" style="--p: 0">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="cache-ring__bg" cx="60" cy="60" r="52"></circle>
+        <circle class="cache-ring__fg" id="cacheRingFg" cx="60" cy="60" r="52"
+                pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"></circle>
+      </svg>
+      <div class="cache-ring__value">
+        <strong id="offlinePercent">0 %</strong>
+        <span>guardado</span>
+      </div>
+    </div>
+
+    <div class="offline-hero__copy">
+      <span class="status-pill" id="offlineStatusPill">
+        <span class="status-dot status-dot--green"></span>
+        <span id="offlineStatusText">Verificando respaldo…</span>
+      </span>
+      <h2 id="offlineStatusTitle">Tu kit de emergencia digital</h2>
+      <p id="offlineSummary">Comprobando qué contenido ya está disponible sin conexión en este dispositivo.</p>
+      <div class="offline-hero__actions">
+        <button class="btn btn--blue btn--full" type="button" id="downloadAllBtn">
+          {% icon "download" "icon icon--sm" %} <span id="downloadAllLabel">Descargar contenido</span>
+        </button>
+        <button class="btn btn--ghost btn--full" type="button" id="installAppBtn" hidden>
+          {% icon "smartphone" "icon icon--sm" %} Instalar en el dispositivo
+        </button>
+      </div>
+      <div class="download-progress" id="downloadProgress" hidden>
+        <div class="download-progress__bar"><i id="downloadProgressBar"></i></div>
+        <span id="downloadProgressText">Preparando descarga…</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="offline-stats" aria-label="Contenido disponible">
+    <div class="stat">
+      <strong>{{ guide_total }}</strong>
+      <span>Guías</span>
+    </div>
+    <div class="stat">
+      <strong>{{ contact_total }}</strong>
+      <span>Contactos</span>
+    </div>
+    <div class="stat">
+      <strong>{{ shelter_count|default:"—" }}</strong>
+      <span>Refugios</span>
+    </div>
+    <div class="stat stat--wide">
+      <strong>{{ last_content_update|naturaltime_short }}</strong>
+      <span>Última actualización</span>
+    </div>
+  </section>
+
+  <section class="settings-card" aria-labelledby="storageTitle">
+    <div class="settings-card__head">
+      {% icon "database" "icon icon--lg" %}
+      <div>
+        <h2 id="storageTitle">Estado del respaldo</h2>
+        <p>Todo se guarda en este navegador, no en la nube.</p>
+      </div>
+    </div>
+    <dl class="settings-list">
+      <div>
+        <dt>Service worker</dt>
+        <dd id="swStatus">Comprobando…</dd>
+      </div>
+      <div>
+        <dt>Versión de caché</dt>
+        <dd id="cacheVersion">—</dd>
+      </div>
+      <div>
+        <dt>Espacio utilizado</dt>
+        <dd id="storageUsed">Calculando…</dd>
+      </div>
+      <div>
+        <dt>Última descarga</dt>
+        <dd id="lastSync">Nunca</dd>
+      </div>
+    </dl>
+    <div class="settings-card__actions">
+      <button class="btn btn--ghost btn--sm" type="button" id="persistStorageBtn">
+        {% icon "shield-check" "icon icon--sm" %} Proteger del borrado automático
+      </button>
+      <button class="btn btn--ghost btn--sm btn--danger" type="button" id="clearCacheBtn">
+        {% icon "trash" "icon icon--sm" %} Borrar caché
+      </button>
+    </div>
+    <p class="settings-card__note" id="persistNote" hidden>
+      {% icon "check-circle" "icon icon--xs" %} El navegador no borrará este contenido automáticamente.
+    </p>
+  </section>
+
+  <section class="cached-section" aria-labelledby="cachedTitle">
+    <div class="section-head">
+      <h2 id="cachedTitle">Contenido guardado</h2>
+      <span class="section-head__meta" id="cachedCount">—</span>
+    </div>
+    <details class="cached-details" open>
+      <summary>Ver la lista completa</summary>
+      <ul class="cached-list" id="cachedList">
+        <li data-cache-url="{% url 'core:dashboard' %}"><span class="cached-list__check" data-cache-state></span> Inicio y SOS</li>
+        <li data-cache-url="{% url 'core:guide_list' %}"><span class="cached-list__check" data-cache-state></span> Todas las guías</li>
+        <li data-cache-url="{% url 'core:directory' %}"><span class="cached-list__check" data-cache-state></span> Directorio local</li>
+        <li data-cache-url="{% url 'core:offline' %}"><span class="cached-list__check" data-cache-state></span> Centro offline</li>
+        <li data-cache-url="{% url 'core:offline_fallback' %}"><span class="cached-list__check" data-cache-state></span> Página sin conexión</li>
+        {% for guide in guides %}
+          <li data-cache-url="{{ guide.get_absolute_url }}"><span class="cached-list__check" data-cache-state></span> {{ guide.title }}</li>
+        {% endfor %}
+        <li data-cache-url="{% url 'core:search_index' %}"><span class="cached-list__check" data-cache-state></span> Índice de búsqueda</li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="demo-card" aria-labelledby="demoTitle">
+    <div class="demo-card__head">
+      <span class="demo-card__icon">{% icon "smartphone" "icon icon--lg" %}</span>
+      <div>
+        <h2 id="demoTitle">Simulador de modo avión</h2>
+        <p>Para demostrar la app sin desconectar tu red. Es una simulación visual: no cambia la conexión real.</p>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="demoOfflineToggle">
+        <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+        <span class="sr-only">Activar simulación de modo avión</span>
+      </label>
+    </div>
+    <div class="demo-banner" id="demoBanner" hidden>
+      {% icon "wifi-off" "icon icon--sm" %}
+      <span><strong>Modo avión simulado.</strong> Así se ve Kanán sin conexión: las guías, el SOS y el directorio siguen disponibles.</span>
+    </div>
+  </section>
+
+  <section class="explain-card" aria-labelledby="howTitle">
+    <div class="explain-card__head">
+      {% icon "refresh" "icon icon--lg" %}
+      <h2 id="howTitle">Cómo se guarda el contenido</h2>
+    </div>
+    <ol class="step-list">
+      <li><span>01</span><div><strong>Primera visita</strong><p>El service worker guarda la interfaz, los iconos y el índice de búsqueda.</p></div></li>
+      <li><span>02</span><div><strong>Descarga completa</strong><p>Se guardan todas las guías, el directorio y los refugios en el navegador.</p></div></li>
+      <li><span>03</span><div><strong>Sin señal</strong><p>La app abre desde el almacenamiento local. Solo las llamadas usan la red celular.</p></div></li>
+    </ol>
+    <p class="muted">Si borras los datos del navegador o desinstalas la app, deberás descargar el contenido otra vez.</p>
+  </section>
+
+  <aside class="disclaimer">
+    {% icon "info" "icon icon--sm" %}
+    <p>Esta es una aplicación de apoyo comunitario. No sustituye atención médica profesional. Verifica los protocolos y números con tus autoridades locales.</p>
+  </aside>
+{% endblock %}

@@ -1,0 +1,419 @@
+<!DOCTYPE html><html class="dark" lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>AuxilioCom - Dashboard de Crisis</title>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Fonts: Inter & Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-highest": "#31353e",
+            "inverse-surface": "#dfe2ee",
+            "surface": "#0f131c",
+            "secondary-container": "#00a2e6",
+            "on-primary-fixed-variant": "#930013",
+            "outline-variant": "#5b403e",
+            "tertiary": "#4edea3",
+            "tertiary-fixed-dim": "#4edea3",
+            "on-tertiary-container": "#00311f",
+            "primary": "#ffb3ad",
+            "surface-container": "#1c2028",
+            "on-primary-container": "#5c0008",
+            "on-primary": "#68000a",
+            "secondary": "#89ceff",
+            "on-error-container": "#ffdad6",
+            "error": "#ffb4ab",
+            "surface-tint": "#ffb3ad",
+            "surface-dim": "#0f131c",
+            "surface-container-low": "#181c24",
+            "on-secondary-fixed": "#001e2f",
+            "inverse-primary": "#b91a24",
+            "secondary-fixed": "#c9e6ff",
+            "tertiary-container": "#00a572",
+            "on-tertiary-fixed-variant": "#005236",
+            "outline": "#ab8986",
+            "on-background": "#dfe2ee",
+            "tertiary-fixed": "#6ffbbe",
+            "surface-container-high": "#262a33",
+            "primary-fixed-dim": "#ffb3ad",
+            "on-surface": "#dfe2ee",
+            "on-secondary-fixed-variant": "#004c6e",
+            "inverse-on-surface": "#2c3039",
+            "on-tertiary": "#003824",
+            "surface-container-lowest": "#0a0e16",
+            "on-surface-variant": "#e4beba",
+            "primary-container": "#ff5451",
+            "on-tertiary-fixed": "#002113",
+            "surface-bright": "#353942",
+            "background": "#0f131c",
+            "error-container": "#93000a",
+            "secondary-fixed-dim": "#89ceff",
+            "on-secondary-container": "#00344e",
+            "surface-variant": "#31353e",
+            "on-secondary": "#00344d",
+            "on-primary-fixed": "#410004",
+            "on-error": "#690005",
+            "primary-fixed": "#ffdad7"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2.5rem",
+            "gutter-sm": "0.75rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "margin": "1rem",
+            "margin-lg": "2rem",
+            "gutter-lg": "1.5rem",
+            "margin-sm": "0.75rem"
+          },
+          "fontFamily": {
+            "label-lg": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-xl-mobile": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "body-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-xl": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "label-lg": ["14px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-sm": ["16px", { "lineHeight": "22px", "letterSpacing": "0", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-xl-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-sm": ["10px", { "lineHeight": "12px", "letterSpacing": "0.06em", "fontWeight": "700" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "body-md": ["15px", { "lineHeight": "22px", "letterSpacing": "0", "fontWeight": "400" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "headline-xl": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "headline-md": ["20px", { "lineHeight": "26px", "letterSpacing": "0", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 24px;
+      line-height: 1;
+      display: inline-block;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
+      -webkit-font-feature-settings: 'liga';
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Hardware acceleration & OLED brutalist touch states */
+    * {
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    input {
+      user-select: text;
+    }
+    @keyframes pulse-emerald {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.92); }
+    }
+    .pulse-badge {
+      animation: pulse-emerald 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex justify-center selection:bg-primary selection:text-on-primary">
+<!-- Container Mobile Frame (Strict 390px Viewport Simulation & High-Density) -->
+<div class="w-full max-w-[390px] min-h-screen bg-surface-container-lowest flex flex-col relative pb-28">
+<!-- 1. TopAppBar (Shared Component Implementation) -->
+<header class="sticky top-0 z-40 flex justify-between items-center w-full px-margin h-14 border-b border-outline-variant bg-surface-container-low">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="shield">shield</span>
+<div class="flex flex-col">
+<span class="text-headline-sm font-headline-sm font-bold text-on-surface tracking-tight leading-none">Kanán</span>
+<span class="text-label-sm font-label-sm text-outline tracking-wider pt-0.5">Comunidad Centro-Sur • v1.0 PWA</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5">
+<button class="flex items-center gap-1 bg-surface-container-high px-2 py-1 rounded text-tertiary border border-tertiary-container active:scale-95 transition-transform duration-75" id="offlineToggleBtn">
+<span class="w-2 h-2 rounded-full bg-tertiary pulse-badge"></span>
+<span class="text-label-sm font-label-sm font-bold uppercase">OFFLINE ACTIVO</span>
+</button>
+</div>
+</header>
+<!-- Sub-header Alert Banner: High Readability Cache & Signal Status -->
+<div class="bg-surface-container-high px-margin py-1.5 flex items-center justify-between border-b border-surface-container-highest">
+<div class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-tertiary text-sm" data-icon="cloud_done">cloud_done</span>
+<span class="text-label-sm font-label-sm tracking-wide">Base de Datos 100% Cacheada</span>
+</div>
+<span class="text-label-sm font-label-sm text-secondary bg-surface-container px-1.5 py-0.5 rounded border border-outline-variant font-mono">0ms LATENCIA</span>
+</div>
+<!-- Main Operational Canvas -->
+<main class="flex-1 px-margin pt-space-md flex flex-col gap-space-md">
+<!-- 2. Botón Rojo Gigante de Pánico / Marcación Rápida -->
+<section class="w-full">
+<a class="relative group block w-full min-h-[74px] p-space-md rounded-xl bg-gradient-to-r from-error-container to-primary-container border-2 border-primary active:scale-[0.98] transition-all duration-75 text-on-surface text-left shadow-lg overflow-hidden" href="tel:911" id="sosEmergencyTrigger">
+<div class="flex items-center justify-between gap-3 relative z-10">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-lg bg-surface-container-lowest flex items-center justify-center border border-primary shrink-0">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="emergency" data-weight="fill" style="font-variation-settings: 'FILL' 1;">emergency</span>
+</div>
+<div class="flex flex-col">
+<span class="text-label-sm font-label-sm uppercase tracking-wider text-primary-fixed">EMERGENCIA CRÍTICA INMEDIATA</span>
+<span class="text-headline-md font-headline-md font-bold text-on-surface leading-tight">LLAMAR A 911 / LOCAL</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant font-normal">Presiona para marcar de inmediato • Enlace directo</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary-fixed text-2xl shrink-0" data-icon="phone_forwarded">phone_forwarded</span>
+</div>
+<div class="absolute inset-0 bg-primary opacity-5 group-active:opacity-20 transition-opacity pointer-events-none"></div>
+</a>
+</section>
+<!-- 3. Buscador Instantáneo en Vivo & Chips Táctiles -->
+<section class="flex flex-col gap-space-sm">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3.5 top-3.5 text-outline text-xl pointer-events-none" data-icon="search">search</span>
+<input class="w-full bg-surface-container-lowest border border-surface-container-highest text-on-surface text-body-sm font-body-sm pl-11 pr-4 py-3 rounded-xl placeholder-outline focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary min-h-[48px]" id="emergencySearchInput" placeholder="¿Qué situación enfrentas? (Ej. alacrán, inundación...)" type="search">
+</div>
+<!-- Chips de Búsqueda Rápida Táctiles (Single Tap Pre-filter) -->
+<div class="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
+<button class="search-chip shrink-0 flex items-center gap-1 px-3 py-1.5 bg-surface-container rounded-lg border border-surface-container-highest text-label-md font-label-md text-on-surface active:scale-95 transition-transform duration-75">
+<span class="">🦂</span>
+<span class="">Alacrán</span>
+</button>
+<button class="search-chip shrink-0 flex items-center gap-1 px-3 py-1.5 bg-surface-container rounded-lg border border-surface-container-highest text-label-md font-label-md text-on-surface active:scale-95 transition-transform duration-75">
+<span class="">🐍</span>
+<span class="">Mordedura</span>
+</button>
+<button class="search-chip shrink-0 flex items-center gap-1 px-3 py-1.5 bg-surface-container rounded-lg border border-surface-container-highest text-label-md font-label-md text-on-surface active:scale-95 transition-transform duration-75">
+<span class="">🌊</span>
+<span class="">Inundación</span>
+</button>
+<button class="search-chip shrink-0 flex items-center gap-1 px-3 py-1.5 bg-surface-container rounded-lg border border-surface-container-highest text-label-md font-label-md text-on-surface active:scale-95 transition-transform duration-75">
+<span class="">🩸</span>
+<span class="">Hemorragia</span>
+</button>
+<button class="search-chip shrink-0 flex items-center gap-1 px-3 py-1.5 bg-surface-container rounded-lg border border-surface-container-highest text-label-md font-label-md text-on-surface active:scale-95 transition-transform duration-75">
+<span class="">⚡</span>
+<span class="">RCP</span>
+</button>
+</div>
+</section>
+<!-- 4. Sección Módulos de Acción Rápida (Bento Grid 2x2) -->
+<section class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<h2 class="text-label-md font-label-md uppercase tracking-wider text-outline">Módulos de Acción Rápida</h2>
+<span class="text-label-sm font-label-sm text-tertiary">100% OFFLINE</span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<!-- Módulo 1: Fauna Ponzoñosa -->
+<article class="p-3 rounded-xl bg-surface-container-low border border-primary flex flex-col justify-between min-h-[148px] active:scale-95 transition-transform duration-75 cursor-pointer">
+<div>
+<div class="flex items-center justify-between mb-2">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-primary-fixed">
+<span class="material-symbols-outlined text-2xl" data-icon="pest_control">pest_control</span>
+</div>
+<span class="bg-surface-container text-primary text-label-sm font-label-sm px-1.5 py-0.5 rounded border border-outline-variant font-bold">Prioridad Local</span>
+</div>
+<h3 class="text-body-md font-headline-sm font-bold text-on-surface leading-snug">Fauna Ponzoñosa</h3>
+<p class="text-label-sm font-body-sm text-on-surface-variant line-clamp-2 mt-0.5">Alacrán, araña violinista, víbora cascabel.</p>
+</div>
+<div class="pt-2 flex items-center justify-between text-primary text-label-sm font-label-sm border-t border-surface-container-highest mt-2">
+<span class="">Protocolo Antídoto</span>
+<span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</article>
+<!-- Módulo 2: Clima y Desastres -->
+<article class="p-3 rounded-xl bg-surface-container-low border border-secondary flex flex-col justify-between min-h-[148px] active:scale-95 transition-transform duration-75 cursor-pointer">
+<div>
+<div class="flex items-center justify-between mb-2">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-2xl" data-icon="cyclone">cyclone</span>
+</div>
+<span class="bg-surface-container text-secondary text-label-sm font-label-sm px-1.5 py-0.5 rounded border border-secondary-container font-bold">Fase 1-2-3</span>
+</div>
+<h3 class="text-body-md font-headline-sm font-bold text-on-surface leading-snug">Clima y Desastres</h3>
+<p class="text-label-sm font-body-sm text-on-surface-variant line-clamp-2 mt-0.5">Inundación, huracán, corte de luz prolongado.</p>
+</div>
+<div class="pt-2 flex items-center justify-between text-secondary text-label-sm font-label-sm border-t border-surface-container-highest mt-2">
+<span class="">Evacuación y Refugio</span>
+<span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</article>
+<!-- Módulo 3: Primeros Auxilios Rápidos -->
+<article class="p-3 rounded-xl bg-surface-container-low border border-outline-variant flex flex-col justify-between min-h-[148px] active:scale-95 transition-transform duration-75 cursor-pointer">
+<div>
+<div class="flex items-center justify-between mb-2">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-2xl" data-icon="medical_services">medical_services</span>
+</div>
+<span class="bg-surface-container text-error text-label-sm font-label-sm px-1.5 py-0.5 rounded border border-error-container font-bold">Acción Inmediata</span>
+</div>
+<h3 class="text-body-md font-headline-sm font-bold text-on-surface leading-snug">Primeros Auxilios</h3>
+<p class="text-label-sm font-body-sm text-on-surface-variant line-clamp-2 mt-0.5">Hemorragias, Heimlich, golpes de calor severos.</p>
+</div>
+<div class="pt-2 flex items-center justify-between text-error text-label-sm font-label-sm border-t border-surface-container-highest mt-2">
+<span class="">Guías Táctiles</span>
+<span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</article>
+<!-- Módulo 4: Directorio Local -->
+<article class="p-3 rounded-xl bg-surface-container-low border border-tertiary flex flex-col justify-between min-h-[148px] active:scale-95 transition-transform duration-75 cursor-pointer">
+<div>
+<div class="flex items-center justify-between mb-2">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-2xl" data-icon="contact_phone">contact_phone</span>
+</div>
+<span class="bg-surface-container text-tertiary text-label-sm font-label-sm px-1.5 py-0.5 rounded border border-tertiary-container font-bold">Llamada Directa</span>
+</div>
+<h3 class="text-body-md font-headline-sm font-bold text-on-surface leading-snug">Directorio Local</h3>
+<p class="text-label-sm font-body-sm text-on-surface-variant line-clamp-2 mt-0.5">Clínica rural, protección civil, bomberos de base.</p>
+</div>
+<div class="pt-2 flex items-center justify-between text-tertiary text-label-sm font-label-sm border-t border-surface-container-highest mt-2">
+<span class="">Ver 8 Números</span>
+<span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</article>
+</div>
+</section>
+<!-- 5. Acceso Rápido / Guía Destacada de Emergencia en Tarjetas -->
+<section class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<h2 class="text-label-md font-label-md uppercase tracking-wider text-outline">Guía Táctica de Alto Impacto</h2>
+<span class="text-label-sm font-label-sm text-on-surface-variant font-mono">PASO A PASO</span>
+</div>
+<article class="p-space-md rounded-xl bg-surface-container border border-surface-container-highest flex flex-col gap-3">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary-fixed shrink-0">
+<span class="material-symbols-outlined text-2xl" data-icon="warning">warning</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="text-label-sm font-label-sm text-primary font-bold uppercase">Emergencia Estacional</span>
+<span class="text-label-sm font-label-sm text-outline">• 4 Pasos Críticos</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm font-bold text-on-surface">Picadura de Alacrán: Qué SÍ y Qué NO hacer</h3>
+</div>
+</div>
+<!-- Micro Checklist Steps -->
+<div class="grid grid-cols-2 gap-2 text-label-sm font-label-sm">
+<div class="bg-surface-container-lowest p-2 rounded-lg border-l-2 border-tertiary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-tertiary text-base" data-icon="check_circle">check_circle</span>
+<span class="text-on-surface">Inmovilizar miembro y calmar</span>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded-lg border-l-2 border-primary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-base" data-icon="cancel">cancel</span>
+<span class="text-on-surface">NUNCA succionar ni cortar</span>
+</div>
+</div>
+<button class="w-full min-h-[46px] bg-secondary-container text-on-secondary-container font-label-lg text-label-lg rounded-lg flex items-center justify-center gap-2 active:scale-95 transition-transform duration-75">
+<span class="">Ver Pasos 1-2-3 (Modo Acción)</span>
+<span class="material-symbols-outlined text-base" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</article>
+</section>
+<!-- Telemetría Comunitaria & Red Mesh Sensor -->
+<section class="p-3 rounded-lg bg-surface-container-low border border-surface-container-highest flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-tertiary text-xl" data-icon="radar">radar</span>
+<div class="flex flex-col">
+<span class="text-label-md font-label-md text-on-surface font-semibold">Red Mesh Local: Activa</span>
+<span class="text-label-sm font-label-sm text-outline">14 Nodos comunitarios en rango Bluetooth/Wi-Fi</span>
+</div>
+</div>
+<span class="px-2 py-1 rounded bg-surface-container text-tertiary text-label-sm font-label-sm font-mono border border-tertiary-container">CONECTADO</span>
+</section>
+</main>
+<!-- 6. BottomNavBar (Shared Component JSON Implementation) -->
+<!-- Active Tab: 'SOS' mapped strictly according to Primary Crisis Dashboard intent -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-gutter-sm py-space-xs bg-surface-container border-t border-outline-variant">
+<!-- Destination 1: SOS (Active) -->
+<a aria-current="page" class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-lg px-3 py-1 font-label-sm text-label-sm min-h-[44px] min-w-[44px] active:scale-95 transition-transform duration-75 select-none" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="emergency" data-weight="fill" style="font-variation-settings: 'FILL' 1;">emergency</span>
+<span class="pt-0.5">SOS</span>
+</a>
+<!-- Destination 2: Guías -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant font-label-sm text-label-sm px-3 py-1 min-h-[44px] min-w-[44px] hover:bg-surface-container-high active:scale-95 transition-transform duration-75 select-none" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="medical_services">medical_services</span>
+<span class="pt-0.5">Guías</span>
+</a>
+<!-- Destination 3: Directorio -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant font-label-sm text-label-sm px-3 py-1 min-h-[44px] min-w-[44px] hover:bg-surface-container-high active:scale-95 transition-transform duration-75 select-none" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="contact_phone">contact_phone</span>
+<span class="pt-0.5">Directorio</span>
+</a>
+<!-- Destination 4: Offline -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant font-label-sm text-label-sm px-3 py-1 min-h-[44px] min-w-[44px] hover:bg-surface-container-high active:scale-95 transition-transform duration-75 select-none" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="cloud_off">cloud_off</span>
+<span class="pt-0.5">Offline</span>
+</a>
+</nav>
+</div>
+<!-- Interactive Tactile Logic for Zero Latency Simulation -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Offline toggle feedback simulation
+      const offlineBtn = document.getElementById('offlineToggleBtn');
+      if (offlineBtn) {
+        offlineBtn.addEventListener('click', () => {
+          if (navigator.vibrate) navigator.vibrate(40);
+        });
+      }
+
+      // SOS Emergency trigger haptic response
+      const sosTrigger = document.getElementById('sosEmergencyTrigger');
+      if (sosTrigger) {
+        sosTrigger.addEventListener('touchstart', () => {
+          if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+        }, { passive: true });
+      }
+
+      // Search chip interactive filtering simulation
+      const searchInput = document.getElementById('emergencySearchInput');
+      const chips = document.querySelectorAll('.search-chip');
+      chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          if (navigator.vibrate) navigator.vibrate(30);
+          const term = chip.querySelector('span:last-child').textContent.trim();
+          if (searchInput) {
+            searchInput.value = term;
+            searchInput.focus();
+          }
+        });
+      });
+    });
+  </script>
+
+
+</body></html>

@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% load core_tags %}
+
+{% block title %}Kanán · Primeros auxilios y prevención{% endblock %}
+
+{% block content %}
+  <h1 class="sr-only">Kanán · Auxilio comunitario sin conexión</h1>
+
+  <section class="sos-section" aria-labelledby="sosTitle">
+    <button class="sos" id="sosButton"
+            data-phone="{{ primary_line.tel|default:'911' }}"
+            data-number="{{ primary_line.number|default:'911' }}"
+            aria-describedby="sosHint sosDetail">
+      <span class="sos__icon">{% icon "siren" "icon icon--lg" %}</span>
+      <span class="sos__body">
+        <span class="sos__kicker">Emergencia crítica inmediata</span>
+        <span class="sos__title" id="sosTitle">Llamar al {{ primary_line.number|default:"911" }}</span>
+        <span class="sos__hint" id="sosHint">Presiona para marcar · Enlace directo</span>
+        <span class="sos__detail" id="sosDetail">Mantén presionado 2 segundos. La llamada usa la red celular, no datos.</span>
+      </span>
+      <span class="sos__action" aria-hidden="true">{% icon "phone-call" "icon icon--sm" %}</span>
+      <span class="sos__progress" aria-hidden="true"><i></i></span>
+    </button>
+
+    <div class="sos-lines" aria-label="Otras líneas de emergencia">
+      {% for line in emergency_lines %}
+        {% if not line.is_primary %}
+          <a class="sos-line" href="tel:{{ line.tel }}">
+            <span>{% icon "phone" "icon icon--xs" %}{{ line.label }}</span>
+            <strong>{{ line.number }}</strong>
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="search-section" aria-labelledby="searchTitle">
+    <h2 class="sr-only" id="searchTitle">Buscar una guía</h2>
+    <form class="search-box" action="{% url 'core:guide_list' %}" method="get" role="search">
+      <span class="search-box__icon">{% icon "search" %}</span>
+      <label class="sr-only" for="homeSearch">¿Qué situación enfrentas?</label>
+      <input class="search-box__input" id="homeSearch" name="q" type="search"
+             placeholder="¿Qué situación enfrentas? (Ej. alacrán…)"
+             autocomplete="off" autocapitalize="none" spellcheck="false"
+             aria-controls="homeResults">
+      <button class="search-box__clear" type="button" id="homeSearchClear" aria-label="Limpiar búsqueda" hidden>
+        {% icon "x" "icon icon--sm" %}
+      </button>
+      <button class="search-box__submit" type="submit">Buscar</button>
+    </form>
+
+    <div class="live-results" id="homeResults" aria-live="polite" hidden></div>
+
+    <div class="chips" aria-label="Búsquedas frecuentes">
+      <a class="chip" href="{% url 'core:guide_list' %}?q=alacran">{% icon "bug" "icon icon--sm" %} Alacrán</a>
+      <a class="chip" href="{% url 'core:guide_list' %}?q=mordedura">{% icon "alert-triangle" "icon icon--sm" %} Mordedura</a>
+      <a class="chip" href="{% url 'core:guide_list' %}?q=inundacion">{% icon "waves" "icon icon--sm" %} Inundación</a>
+      <a class="chip" href="{% url 'core:guide_list' %}?q=hemorragia">{% icon "droplet" "icon icon--sm" %} Hemorragia</a>
+      <a class="chip" href="{% url 'core:guide_list' %}?q=rcp">{% icon "heart-pulse" "icon icon--sm" %} RCP</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="modulesTitle">
+    <div class="section-head">
+      <h2 id="modulesTitle">Módulos de acción rápida</h2>
+      <span class="section-head__meta">100 % offline</span>
+    </div>
+    <div class="module-grid">
+      {% for category in categories %}
+        {% category_meta category as meta %}
+        <a class="module-card accent-{{ category.accent }}"
+           href="{% url 'core:guide_list' %}?categoria={{ category.slug }}">
+          <span class="module-card__top">
+            <span class="module-card__icon">{% icon category.icon "icon icon--lg" %}</span>
+            <span class="tag tag--{{ category.accent }}">{{ meta.badge }}</span>
+          </span>
+          <h3>{{ category.name }}</h3>
+          <p>{{ category.description }}</p>
+          <span class="module-card__link">{{ meta.cta }} {% icon "arrow-right" "icon icon--sm" %}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  {% if featured %}
+    <section aria-labelledby="featuredTitle">
+      <div class="section-head">
+        <h2 id="featuredTitle">Guía táctica de alto impacto</h2>
+        <span class="section-head__meta">Paso a paso</span>
+      </div>
+      <article class="featured accent-{{ featured.category.accent }}">
+        <div class="featured__head">
+          <span class="featured__icon">{% icon "alert-triangle" "icon icon--lg" %}</span>
+          <div>
+            <span class="featured__eyebrow">
+              Emergencia estacional <span>· {{ featured.steps.count }} pasos críticos</span>
+            </span>
+            <h3>{{ featured.title }}: qué sí y qué no hacer</h3>
+          </div>
+        </div>
+        <div class="do-dont">
+          {% if featured_steps %}
+            <div class="do-dont__item do-dont__item--do">
+              {% icon "check-circle" "icon icon--sm" %}
+              <span>{{ featured_steps.0.title }}</span>
+            </div>
+          {% endif %}
+          {% if featured_warning %}
+            <div class="do-dont__item do-dont__item--dont">
+              {% icon "ban" "icon icon--sm" %}
+              <span>{{ featured_warning.text }}</span>
+            </div>
+          {% endif %}
+        </div>
+        <a class="btn btn--blue btn--full" href="{{ featured.get_absolute_url }}">
+          Ver pasos 1-2-3 (modo acción) {% icon "arrow-right" "icon icon--sm" %}
+        </a>
+      </article>
+    </section>
+  {% endif %}
+
+  <section class="resilience-card" aria-labelledby="resilienceTitle">
+    <div class="resilience-card__head">
+      <span class="resilience-card__icon">{% icon "database" "icon icon--lg" %}</span>
+      <div>
+        <h2 id="resilienceTitle">Base de datos local</h2>
+        <p>{{ guide_total }} guías, {{ contact_total }} contactos y {{ shelter_count }} refugios disponibles sin datos.</p>
+      </div>
+      <span class="resilience-card__pill" id="homeCachePill">
+        <span class="status-dot status-dot--green" aria-hidden="true"></span>
+        <span id="homeCachePillText">Verificando</span>
+      </span>
+    </div>
+    <div class="resilience-card__bar" aria-hidden="true"><i id="homeCacheBar"></i></div>
+    <div class="resilience-card__foot">
+      <span id="homeCacheDetail">Calculando respaldo local…</span>
+      <a href="{% url 'core:offline' %}">Gestionar descarga {% icon "chevron-right" "icon icon--xs" %}</a>
+    </div>
+  </section>
+
+  <section class="quick-duo" aria-label="Accesos rápidos">
+    <a class="quick-card" href="{% url 'core:directory' %}">
+      <span class="quick-card__icon">{% icon "phone" "icon icon--lg" %}</span>
+      <span><strong>Directorio local</strong><small>{{ contact_total }} números a un toque</small></span>
+      {% icon "chevron-right" "icon icon--sm" %}
+    </a>
+    <a class="quick-card" href="{% url 'core:guide_detail' 'mochila-72h' %}">
+      <span class="quick-card__icon">{% icon "backpack" "icon icon--lg" %}</span>
+      <span><strong>Mochila 72 h</strong><small>Prepárate antes de la alerta</small></span>
+      {% icon "chevron-right" "icon icon--sm" %}
+    </a>
+  </section>
+{% endblock %}

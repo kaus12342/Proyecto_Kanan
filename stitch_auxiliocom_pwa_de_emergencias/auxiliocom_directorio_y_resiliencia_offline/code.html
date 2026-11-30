@@ -1,0 +1,363 @@
+<!DOCTYPE html><html class="dark" lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Directorio de Enlace Directo - AuxilioCom</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-highest": "#31353e",
+            "inverse-surface": "#dfe2ee",
+            "surface": "#0f131c",
+            "secondary-container": "#00a2e6",
+            "on-primary-fixed-variant": "#930013",
+            "outline-variant": "#5b403e",
+            "tertiary": "#4edea3",
+            "tertiary-fixed-dim": "#4edea3",
+            "on-tertiary-container": "#00311f",
+            "primary": "#ffb3ad",
+            "surface-container": "#1c2028",
+            "on-primary-container": "#5c0008",
+            "on-primary": "#68000a",
+            "secondary": "#89ceff",
+            "on-error-container": "#ffdad6",
+            "error": "#ffb4ab",
+            "surface-tint": "#ffb3ad",
+            "surface-dim": "#0f131c",
+            "surface-container-low": "#181c24",
+            "on-secondary-fixed": "#001e2f",
+            "inverse-primary": "#b91a24",
+            "secondary-fixed": "#c9e6ff",
+            "tertiary-container": "#00a572",
+            "on-tertiary-fixed-variant": "#005236",
+            "outline": "#ab8986",
+            "on-background": "#dfe2ee",
+            "tertiary-fixed": "#6ffbbe",
+            "surface-container-high": "#262a33",
+            "primary-fixed-dim": "#ffb3ad",
+            "on-surface": "#dfe2ee",
+            "on-secondary-fixed-variant": "#004c6e",
+            "inverse-on-surface": "#2c3039",
+            "on-tertiary": "#003824",
+            "surface-container-lowest": "#0a0e16",
+            "on-surface-variant": "#e4beba",
+            "primary-container": "#ff5451",
+            "on-tertiary-fixed": "#002113",
+            "surface-bright": "#353942",
+            "background": "#0f131c",
+            "error-container": "#93000a",
+            "secondary-fixed-dim": "#89ceff",
+            "on-secondary-container": "#00344e",
+            "surface-variant": "#31353e",
+            "on-secondary": "#00344d",
+            "on-primary-fixed": "#410004",
+            "on-error": "#690005",
+            "primary-fixed": "#ffdad7"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2.5rem",
+            "gutter-sm": "0.75rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "margin": "1rem",
+            "margin-lg": "2rem",
+            "gutter-lg": "1.5rem",
+            "margin-sm": "0.75rem"
+          },
+          "fontFamily": {
+            "label-lg": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-xl-mobile": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "body-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-xl": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "label-lg": ["14px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-sm": ["16px", { "lineHeight": "22px", "letterSpacing": "0", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-xl-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-sm": ["10px", { "lineHeight": "12px", "letterSpacing": "0.06em", "fontWeight": "700" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "body-md": ["15px", { "lineHeight": "22px", "letterSpacing": "0", "fontWeight": "400" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "headline-xl": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "headline-md": ["20px", { "lineHeight": "26px", "letterSpacing": "0", "fontWeight": "700" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface antialiased min-h-screen pb-24 selection:bg-primary selection:text-on-primary">
+<!-- TOP APP BAR -->
+<header class="flex justify-between items-center w-full px-margin h-14 border-b border-outline-variant bg-surface-container-low sticky top-0 z-40">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[24px]">shield</span>
+<span class="text-headline-sm font-headline-sm font-bold text-on-surface tracking-tight">Kanán</span>
+</div>
+<div class="flex items-center gap-space-xs px-2.5 py-1 rounded bg-tertiary/10 border border-tertiary text-tertiary">
+<span class="material-symbols-outlined text-[14px]">cloud_off</span>
+<span class="text-label-sm font-label-sm tracking-wider">OFFLINE ACTIVO</span>
+</div>
+</header>
+<!-- MAIN CANVAS -->
+<main class="w-full max-w-[420px] mx-auto px-margin pt-space-md space-y-space-md">
+<!-- SECCIÓN 1: HEADER CONTEXTUAL DEL DIRECTORIO -->
+<section class="space-y-space-sm">
+<div class="space-y-1">
+<h1 class="text-headline-lg-mobile font-headline-lg-mobile text-on-surface tracking-tight">
+          Directorio de Resiliencia Local
+        </h1>
+<p class="text-body-sm font-body-sm text-secondary">
+          Enlace táctico de emergencia 24/7 sin dependencia de paquetes de datos.
+        </p>
+</div>
+<!-- Selector de Zona Geográfica Resiliente -->
+<div class="relative bg-surface-container-low border border-surface-container-highest rounded-lg px-space-md py-2.5 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">location_on</span>
+<div>
+<span class="text-label-sm font-label-sm text-outline block">ZONA SELECCIONADA</span>
+<span class="text-label-lg font-label-lg text-on-surface">Municipio / Sector Norte-Sur</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px]">expand_more</span>
+</div>
+<!-- Badge de Protocolo Offline -->
+<div class="flex items-center gap-2 px-space-sm py-1.5 rounded bg-surface-container-high border border-outline-variant">
+<span class="material-symbols-outlined text-tertiary text-[18px]">cell_tower</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant leading-none">
+          Marcación Offline Directa (Llamadas Celulares Sin Datos)
+        </span>
+</div>
+</section>
+<!-- SECCIÓN 2: SIMULADOR DE RESILIENCIA (PITCH / DEMO JURADO) -->
+<section class="bg-surface-container-low border-2 border-secondary/40 rounded-xl p-space-md space-y-space-sm relative overflow-hidden">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-2.5 h-2.5 rounded-full bg-tertiary animate-pulse"></div>
+<span class="text-label-md font-label-md text-on-surface">SIMULADOR MODO AVION / RESILIENCIA</span>
+</div>
+<span class="text-label-sm font-label-sm px-2 py-0.5 rounded bg-secondary/15 text-secondary border border-secondary/30">PITCH DEMO</span>
+</div>
+<!-- Switch Interactivo -->
+<div class="bg-surface rounded-lg p-space-sm flex items-center justify-between border border-surface-container-highest">
+<div class="flex items-center gap-2">
+<span class="text-[18px]">✈️</span>
+<span class="text-label-md font-label-md text-on-surface" id="mode-text">Modo Avión / Sin Señal de Datos</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" id="airplane-toggle" type="checkbox">
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary-container"></div>
+</label>
+</div>
+<!-- Status Chips Service Worker -->
+<div class="bg-surface-container-lowest p-2.5 rounded-lg border border-surface-container-highest space-y-1.5">
+<div class="flex items-center justify-between text-label-sm font-label-sm">
+<span class="text-tertiary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+            Service Worker Activo
+          </span>
+<span class="text-secondary font-label-sm">4.2 MB cacheados</span>
+</div>
+<div class="flex items-center justify-between text-label-sm font-label-sm text-outline border-t border-surface-container-highest/60 pt-1.5">
+<span class="">• 18 Guías médicas listas</span>
+<span class="text-on-surface font-semibold">• Directorio disponible</span>
+</div>
+</div>
+</section>
+<!-- SECCIÓN 3: DIRECTORIO DE LLAMADA RÁPIDA EN 1 TOQUE -->
+<section class="space-y-space-md">
+<div class="flex items-center justify-between">
+<h2 class="text-headline-sm font-headline-sm text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[20px]">phone_in_talk</span>
+          Enlaces Tácticos Inmediatos
+        </h2>
+<span class="text-label-sm font-label-sm text-outline">1 TOQUE</span>
+</div>
+<!-- Tarjeta 1: Centro de Salud Comunitario -->
+<article class="bg-surface-container-low border-l-4 border-l-tertiary border border-outline-variant/60 rounded-xl p-space-md space-y-space-sm">
+<div class="flex items-start justify-between">
+<div>
+<span class="text-label-sm font-label-sm text-tertiary bg-tertiary/10 border border-tertiary/30 px-1.5 py-0.5 rounded">URGENCIAS 24/7</span>
+<h3 class="text-body-lg font-body-lg text-on-surface font-bold mt-1">Centro de Salud Comunitario</h3>
+<p class="text-label-md font-label-md text-secondary">Clínica Rural y Estabilización</p>
+</div>
+<span class="text-label-sm font-label-sm px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-mono">01</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+          Disponibilidad inmediata de sueros antiviperinos, faboterápicos para alacrán y sala de choque primaria.
+        </p>
+<!-- Botón de llamada verde destacado -->
+<a class="w-full min-h-[56px] flex items-center justify-center gap-2 bg-tertiary text-on-tertiary-container font-label-lg text-label-lg rounded-lg shadow-sm hover:brightness-105 active:scale-95 transition-transform duration-75" href="tel:5550142">
+<span class="material-symbols-outlined text-[22px]">call</span>
+<span class="">Llamar a Clínica (555-0142)</span>
+</a>
+</article>
+<!-- Tarjeta 2: Protección Civil y Rescate Municipal -->
+<article class="bg-surface-container-low border-l-4 border-l-primary-container border border-outline-variant/60 rounded-xl p-space-md space-y-space-sm">
+<div class="flex items-start justify-between">
+<div>
+<span class="text-label-sm font-label-sm text-primary-container bg-primary-container/10 border border-primary-container/30 px-1.5 py-0.5 rounded">DESASTRES Y EVACUACIÓN</span>
+<h3 class="text-body-lg font-body-lg text-on-surface font-bold mt-1">Protección Civil Municipal</h3>
+<p class="text-label-md font-label-md text-secondary">Rescate y Monitoreo Climático</p>
+</div>
+<span class="text-label-sm font-label-sm px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-mono">02</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+          Respuesta a inundaciones, desbordes, corte de caminos y evaluación de daños estructurales críticos.
+        </p>
+<a class="w-full min-h-[56px] flex items-center justify-center gap-2 bg-surface-container-high border border-primary text-primary font-label-lg text-label-lg rounded-lg hover:bg-surface-container-highest active:scale-95 transition-transform duration-75" href="tel:5550119">
+<span class="material-symbols-outlined text-[22px]">call</span>
+<span class="">Llamar Protección Civil (555-0119)</span>
+</a>
+</article>
+<!-- Tarjeta 3: Bomberos y Control de Fugas / Incendios -->
+<article class="bg-surface-container-low border-l-4 border-l-error border border-outline-variant/60 rounded-xl p-space-md space-y-space-sm">
+<div class="flex items-start justify-between">
+<div>
+<span class="text-label-sm font-label-sm text-error bg-error/10 border border-error/30 px-1.5 py-0.5 rounded">INCENDIOS Y MATERIALES</span>
+<h3 class="text-body-lg font-body-lg text-on-surface font-bold mt-1">Bomberos y Fugas</h3>
+<p class="text-label-md font-label-md text-secondary">Estación Central de Enlace</p>
+</div>
+<span class="text-label-sm font-label-sm px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-mono">03</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+          Control de incendios forestales/urbanos, fugas de gas LP y rescate vehicular con equipo hidráulico.
+        </p>
+<a class="w-full min-h-[56px] flex items-center justify-center gap-2 bg-surface-container-high border border-outline text-on-surface font-label-lg text-label-lg rounded-lg hover:bg-surface-container-highest active:scale-95 transition-transform duration-75" href="tel:5550100">
+<span class="material-symbols-outlined text-[22px]">call</span>
+<span class="">Llamar Bomberos (555-0100)</span>
+</a>
+</article>
+<!-- Tarjeta 4: Brigada de Fauna Silvestre y Control Animal -->
+<article class="bg-surface-container-low border-l-4 border-l-secondary border border-outline-variant/60 rounded-xl p-space-md space-y-space-sm">
+<div class="flex items-start justify-between">
+<div>
+<span class="text-label-sm font-label-sm text-secondary bg-secondary/10 border border-secondary/30 px-1.5 py-0.5 rounded">CONTROL FAUNA PELIGROSA</span>
+<h3 class="text-body-lg font-body-lg text-on-surface font-bold mt-1">Brigada de Fauna Silvestre</h3>
+<p class="text-label-md font-label-md text-secondary">Captura y Reubicación Segura</p>
+</div>
+<span class="text-label-sm font-label-sm px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-mono">04</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+          Remoción no letal de serpientes venenosas, panales de abejas africanizadas y rescate de animales en riesgo.
+        </p>
+<a class="w-full min-h-[56px] flex items-center justify-center gap-2 bg-surface-container-high border border-secondary/60 text-secondary font-label-lg text-label-lg rounded-lg hover:bg-surface-container-highest active:scale-95 transition-transform duration-75" href="tel:5550188">
+<span class="material-symbols-outlined text-[22px]">call</span>
+<span class="">Llamar Brigada Fauna (555-0188)</span>
+</a>
+</article>
+<!-- Tarjeta 5: Red de Primeros Respondientes Vecinales -->
+<article class="bg-surface-container-low border-l-4 border-l-outline border border-outline-variant/60 rounded-xl p-space-md space-y-space-sm">
+<div class="flex items-start justify-between">
+<div>
+<span class="text-label-sm font-label-sm text-outline bg-surface-container-high px-1.5 py-0.5 rounded">RED CIUDADANA BASE</span>
+<h3 class="text-body-lg font-body-lg text-on-surface font-bold mt-1">Respondientes Vecinales</h3>
+<p class="text-label-md font-label-md text-secondary">Comité Comunitario Barrial</p>
+</div>
+<span class="text-label-sm font-label-sm px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-mono">05</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+          Líderes barriales certificados en soporte vital básico, DEA comunitario y camillaje vecinal.
+        </p>
+<a class="w-full min-h-[56px] flex items-center justify-center gap-2 bg-surface-container-high border border-outline-variant text-on-surface font-label-lg text-label-lg rounded-lg hover:bg-surface-container-highest active:scale-95 transition-transform duration-75" href="tel:5550199">
+<span class="material-symbols-outlined text-[22px]">groups</span>
+<span class="">Contactar Enlace Comunitario</span>
+</a>
+</article>
+</section>
+<!-- SECCIÓN 4: EXPLICACIÓN DE VALOR PARA EL JURADO -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-md space-y-space-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[22px]">offline_bolt</span>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">¿Por qué funciona sin internet?</h3>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant leading-relaxed">
+        El protocolo <span class="text-secondary font-semibold">PWA con Service Worker</span> pre-instala los números, protocolos y guías en el almacenamiento local permanente de tu navegador. Las llamadas no viajan por internet: usan la <span class="text-tertiary font-semibold">red celular básica de voz (2G/3G/4G)</span>, la cual permanece operativa incluso cuando colapsan WhatsApp y las torres de datos por saturación de catástrofe.
+      </p>
+<div class="grid grid-cols-2 gap-2 pt-1 border-t border-surface-container-highest text-label-sm font-label-sm text-outline">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-tertiary text-[16px]">done</span>
+<span class="">Cero consumo de datos</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-tertiary text-[16px]">done</span>
+<span class="">Latencia &lt; 50ms</span>
+</div>
+</div>
+</section>
+</main>
+<!-- BOTTOM NAVBAR (Shared Component sincronizado con 'Directorio' ACTIVO) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-gutter-sm py-space-xs bg-surface-container border-t border-outline-variant">
+<!-- Tab 1: SOS (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant font-label-sm text-label-sm px-3 py-1 min-h-[44px] min-w-[44px] hover:bg-surface-container-high active:scale-95 transition-transform duration-75 select-none" href="#sos">
+<span class="material-symbols-outlined text-[20px]">emergency</span>
+<span class="">SOS</span>
+</a>
+<!-- Tab 2: Guías (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant font-label-sm text-label-sm px-3 py-1 min-h-[44px] min-w-[44px] hover:bg-surface-container-high active:scale-95 transition-transform duration-75 select-none" href="#guias">
+<span class="material-symbols-outlined text-[20px]">medical_services</span>
+<span class="">Guías</span>
+</a>
+<!-- Tab 3: Directorio (ACTIVE MATCHING DESTINATION) -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-lg px-3 py-1 font-label-sm text-label-sm min-h-[44px] min-w-[44px] active:scale-95 transition-transform duration-75 select-none" href="#directorio">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">contact_phone</span>
+<span class="">Directorio</span>
+</a>
+<!-- Tab 4: Offline (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant font-label-sm text-label-sm px-3 py-1 min-h-[44px] min-w-[44px] hover:bg-surface-container-high active:scale-95 transition-transform duration-75 select-none" href="#offline">
+<span class="material-symbols-outlined text-[20px]">cloud_off</span>
+<span class="">Offline</span>
+</a>
+</nav>
+<script>
+    // Micro-interacción ligera para demostración del Switch
+    const toggle = document.getElementById('airplane-toggle');
+    const modeText = document.getElementById('mode-text');
+    if (toggle && modeText) {
+      toggle.addEventListener('change', (e) => {
+        if (e.target.checked) {
+          modeText.textContent = 'Modo Avión / Sin Señal de Datos';
+          if (navigator.vibrate) navigator.vibrate([40, 30, 40]);
+        } else {
+          modeText.textContent = 'Modo Estándar (Red Conectada)';
+          if (navigator.vibrate) navigator.vibrate(30);
+        }
+      });
+    }
+  </script>
+
+
+</body></html>

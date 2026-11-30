@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Kanán - Primeros Auxilios y Prevención</title>
+<!-- Google Fonts: Epilogue & Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          "cream-bg": "#F7F5F0",
+          "cream-surface": "#FFFFFF",
+          "cream-card": "#FAF8F5",
+          "sand-border": "#E5DFD5",
+          "sand-dark": "#C8BFB0",
+          "olive-primary": "#2D3818",
+          "olive-deep": "#3E4B28",
+          "olive-sage": "#55633E",
+          "olive-light": "#E9EFE0",
+          "terracotta": "#BD6B4D",
+          "terracotta-dark": "#A65437",
+          "terracotta-light": "#FAECE6",
+          "ochre": "#C28938",
+          "text-main": "#22271D",
+          "text-muted": "#686D61",
+          "text-subtle": "#8D9285"
+        },
+        fontFamily: {
+          display: ["Epilogue", "sans-serif"],
+          sans: ["Plus Jakarta Sans", "sans-serif"]
+        },
+        borderRadius: {
+          "pill": "9999px",
+          "card": "1.25rem",
+          "card-lg": "1.75rem"
+        }
+      }
+    }
+  }
+</script>
+<style>
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 22px;
+    line-height: 1;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+  }
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  @keyframes pulse-gentle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.9); }
+  }
+  .pulse-badge {
+    animation: pulse-gentle 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  body {
+    min-height: max(884px, 100dvh);
+  }
+</style>
+</head>
+<body class="bg-[#ECE7DF] text-text-main antialiased min-h-screen flex justify-center selection:bg-olive-deep selection:text-white font-sans">
+<!-- Container Mobile Frame (Strict 390px Viewport Simulation) -->
+<div class="w-full max-w-[390px] min-h-screen bg-cream-bg flex flex-col relative pb-28 shadow-xl border-x border-sand-border/60">
+<!-- 1. Header with Official Kanán Logo & Organic Badge -->
+<header class="sticky top-0 z-40 flex justify-between items-center w-full px-5 py-3.5 bg-cream-bg/95 backdrop-blur-md border-b border-sand-border/70">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-full bg-white p-0.5 border border-sand-border flex items-center justify-center overflow-hidden shadow-xs shrink-0">
+<img alt="Kanán Logo" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQuRY93KORgEuroYEJJ2whne94_Ba6AhqIazUncgWhIxtT-4YDvpYdBP1wr7opxPRAyuMuXTBzjzTe5kTWBm1zrpe163XV6rEg0_HhQMprltsBQtSeeHRcmaOTE62yQClcC73Zr39drvDJAvAlS3cvC0UNfWzooEQUE2nZh5SCTQ1oH96Ut_Ue3l5LJbl479e0eabxFdDQQdwdT_0UzvUckajZ32DLSYLH_8YvQiHyqXDNLMHz7_106w"/>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-display font-semibold text-[17px] tracking-tight text-olive-primary leading-none">Kanán</span>
+<span class="text-[10px] font-sans font-medium text-olive-sage/80 bg-olive-light px-1.5 py-0.5 rounded-full">PWA</span>
+</div>
+<span class="text-[11px] font-sans text-text-subtle tracking-normal pt-0.5">Comunidad Centro-Sur</span>
+</div>
+</div>
+<!-- Offline Pill Badge -->
+<button class="flex items-center gap-1.5 bg-olive-light/90 hover:bg-olive-light px-3 py-1.5 rounded-pill border border-olive-sage/30 active:scale-95 transition-transform duration-100" id="offlineToggleBtn">
+<span class="w-2 h-2 rounded-full bg-olive-sage pulse-badge"></span>
+<span class="text-[11px] font-sans font-semibold text-olive-deep tracking-wide uppercase">Offline Activo</span>
+</button>
+</header>
+<!-- Sub-header Alert Banner: High Readability Cache & Signal Status -->
+<div class="bg-cream-card px-5 py-2 flex items-center justify-between border-b border-sand-border/60 text-xs">
+<div class="flex items-center gap-1.5 text-text-muted">
+<span class="material-symbols-outlined text-olive-sage text-[16px]" data-icon="cloud_done">cloud_done</span>
+<span class="text-[11.5px] font-medium">Base de Datos 100% Cacheada</span>
+</div>
+<span class="text-[10.5px] font-semibold text-olive-deep bg-white px-2 py-0.5 rounded-full border border-sand-border font-sans tracking-wide">0ms LATENCIA</span>
+</div>
+<!-- Main Operational Canvas -->
+<main class="flex-1 px-4 pt-4 flex flex-col gap-4">
+<!-- 2. Botón Terracotta / Arcilla Cálida de Emergencia Crítica -->
+<section class="w-full">
+<a class="relative group block w-full p-4 rounded-card-lg bg-gradient-to-br from-terracotta via-[#B85D3A] to-[#A44E2E] active:scale-[0.98] transition-all duration-150 text-white shadow-md shadow-terracotta/20 overflow-hidden border border-white/20" href="tel:911" id="sosEmergencyTrigger">
+<div class="flex items-center justify-between gap-3 relative z-10">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-full bg-white/15 backdrop-blur-sm flex items-center justify-center border border-white/30 shrink-0 text-white shadow-xs">
+<span class="material-symbols-outlined text-2xl" data-icon="emergency" style="font-variation-settings: 'FILL' 1;">emergency</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] font-sans font-semibold tracking-wider text-terracotta-light uppercase opacity-95">EMERGENCIA CRÍTICA INMEDIATA</span>
+<span class="font-display font-medium text-[17px] tracking-tight text-white leading-tight">LLAMAR A 911 / LOCAL</span>
+<span class="text-[11px] text-white/80 font-normal pt-0.5">Presiona para marcar • Enlace directo</span>
+</div>
+</div>
+<div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-white text-[18px]" data-icon="phone_forwarded">phone_forwarded</span>
+</div>
+</div>
+<div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-white/10 pointer-events-none blur-sm"></div>
+</a>
+</section>
+<!-- 3. Minimalist Search Bar & Organic Pill Chips -->
+<section class="flex flex-col gap-2.5">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3.5 top-3 text-text-subtle text-lg pointer-events-none" data-icon="search">search</span>
+<input class="w-full bg-white border border-sand-border text-text-main text-[13px] pl-10 pr-4 py-2.5 rounded-full placeholder:text-text-subtle focus:outline-none focus:border-olive-sage focus:ring-1 focus:ring-olive-sage transition-all shadow-xs" id="emergencySearchInput" placeholder="¿Qué situación enfrentas? (Ej. alacrán...)" type="search"/>
+</div>
+<!-- Quick Chips: Organic Soft Warm Pills -->
+<div class="flex items-center gap-2 overflow-x-auto pb-0.5 scrollbar-none">
+<button class="search-chip shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 bg-white hover:bg-cream-card rounded-pill border border-sand-border text-[12px] font-medium text-text-main active:scale-95 transition-all shadow-xs">
+<span>🦂</span>
+<span>Alacrán</span>
+</button>
+<button class="search-chip shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 bg-white hover:bg-cream-card rounded-pill border border-sand-border text-[12px] font-medium text-text-main active:scale-95 transition-all shadow-xs">
+<span>🐍</span>
+<span>Mordedura</span>
+</button>
+<button class="search-chip shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 bg-white hover:bg-cream-card rounded-pill border border-sand-border text-[12px] font-medium text-text-main active:scale-95 transition-all shadow-xs">
+<span>🌊</span>
+<span>Inundación</span>
+</button>
+<button class="search-chip shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 bg-white hover:bg-cream-card rounded-pill border border-sand-border text-[12px] font-medium text-text-main active:scale-95 transition-all shadow-xs">
+<span>🩸</span>
+<span>Hemorragia</span>
+</button>
+<button class="search-chip shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 bg-white hover:bg-cream-card rounded-pill border border-sand-border text-[12px] font-medium text-text-main active:scale-95 transition-all shadow-xs">
+<span>⚡</span>
+<span>RCP</span>
+</button>
+</div>
+</section>
+<!-- 4. Sección Módulos de Acción Rápida (Bento Grid 2x2 - Body & Balance Style) -->
+<section class="flex flex-col gap-2.5">
+<div class="flex items-center justify-between px-1">
+<h2 class="font-display font-medium text-[13px] tracking-wide text-olive-deep uppercase">Módulos de Acción Rápida</h2>
+<span class="text-[10px] font-semibold text-olive-sage bg-olive-light px-2 py-0.5 rounded-full">100% OFFLINE</span>
+</div>
+<div class="grid grid-cols-2 gap-2.5">
+<!-- Módulo 1: Fauna Ponzoñosa -->
+<article class="p-3.5 rounded-card bg-white border border-sand-border flex flex-col justify-between min-h-[148px] active:scale-[0.98] transition-all duration-150 cursor-pointer shadow-xs hover:border-olive-sage/60 group">
+<div>
+<div class="flex items-center justify-between mb-2.5">
+<div class="w-8 h-8 rounded-full bg-olive-light flex items-center justify-center text-olive-deep">
+<span class="material-symbols-outlined text-[19px]" data-icon="pest_control">pest_control</span>
+</div>
+<span class="bg-terracotta-light text-terracotta text-[9.5px] font-semibold px-2 py-0.5 rounded-full">Prioridad</span>
+</div>
+<h3 class="font-display font-medium text-[14.5px] text-text-main leading-snug">Fauna Ponzoñosa</h3>
+<p class="text-[11.5px] text-text-muted line-clamp-2 mt-1">Alacrán, araña violinista, víbora cascabel.</p>
+</div>
+<div class="pt-2.5 flex items-center justify-between text-terracotta font-medium text-[11.5px] border-t border-sand-border/70 mt-2">
+<span>Protocolo Antídoto</span>
+<span class="material-symbols-outlined text-[15px] group-hover:translate-x-0.5 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</article>
+<!-- Módulo 2: Clima y Desastres -->
+<article class="p-3.5 rounded-card bg-white border border-sand-border flex flex-col justify-between min-h-[148px] active:scale-[0.98] transition-all duration-150 cursor-pointer shadow-xs hover:border-olive-sage/60 group">
+<div>
+<div class="flex items-center justify-between mb-2.5">
+<div class="w-8 h-8 rounded-full bg-cream-card border border-sand-border flex items-center justify-center text-olive-sage">
+<span class="material-symbols-outlined text-[19px]" data-icon="cyclone">cyclone</span>
+</div>
+<span class="bg-olive-light text-olive-deep text-[9.5px] font-semibold px-2 py-0.5 rounded-full">Fase 1-2-3</span>
+</div>
+<h3 class="font-display font-medium text-[14.5px] text-text-main leading-snug">Clima y Desastres</h3>
+<p class="text-[11.5px] text-text-muted line-clamp-2 mt-1">Inundación, huracán, corte prolongado.</p>
+</div>
+<div class="pt-2.5 flex items-center justify-between text-olive-deep font-medium text-[11.5px] border-t border-sand-border/70 mt-2">
+<span>Evacuación y Refugio</span>
+<span class="material-symbols-outlined text-[15px] group-hover:translate-x-0.5 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</article>
+<!-- Módulo 3: Primeros Auxilios Rápidos -->
+<article class="p-3.5 rounded-card bg-white border border-sand-border flex flex-col justify-between min-h-[148px] active:scale-[0.98] transition-all duration-150 cursor-pointer shadow-xs hover:border-olive-sage/60 group">
+<div>
+<div class="flex items-center justify-between mb-2.5">
+<div class="w-8 h-8 rounded-full bg-terracotta-light flex items-center justify-center text-terracotta">
+<span class="material-symbols-outlined text-[19px]" data-icon="medical_services">medical_services</span>
+</div>
+<span class="bg-terracotta-light text-terracotta text-[9.5px] font-semibold px-2 py-0.5 rounded-full">Inmediato</span>
+</div>
+<h3 class="font-display font-medium text-[14.5px] text-text-main leading-snug">Primeros Auxilios</h3>
+<p class="text-[11.5px] text-text-muted line-clamp-2 mt-1">Hemorragias, Heimlich, golpes de calor.</p>
+</div>
+<div class="pt-2.5 flex items-center justify-between text-terracotta font-medium text-[11.5px] border-t border-sand-border/70 mt-2">
+<span>Guías Táctiles</span>
+<span class="material-symbols-outlined text-[15px] group-hover:translate-x-0.5 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</article>
+<!-- Módulo 4: Directorio Local -->
+<article class="p-3.5 rounded-card bg-white border border-sand-border flex flex-col justify-between min-h-[148px] active:scale-[0.98] transition-all duration-150 cursor-pointer shadow-xs hover:border-olive-sage/60 group">
+<div>
+<div class="flex items-center justify-between mb-2.5">
+<div class="w-8 h-8 rounded-full bg-olive-light flex items-center justify-center text-olive-deep">
+<span class="material-symbols-outlined text-[19px]" data-icon="contact_phone">contact_phone</span>
+</div>
+<span class="bg-olive-light text-olive-deep text-[9.5px] font-semibold px-2 py-0.5 rounded-full">Llamada</span>
+</div>
+<h3 class="font-display font-medium text-[14.5px] text-text-main leading-snug">Directorio Local</h3>
+<p class="text-[11.5px] text-text-muted line-clamp-2 mt-1">Clínica rural, protección civil, bomberos.</p>
+</div>
+<div class="pt-2.5 flex items-center justify-between text-olive-deep font-medium text-[11.5px] border-t border-sand-border/70 mt-2">
+<span>Ver 8 Números</span>
+<span class="material-symbols-outlined text-[15px] group-hover:translate-x-0.5 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</article>
+</div>
+</section>
+<!-- 5. Guía Táctica Destacada (Organic Card with Warm Accent) -->
+<section class="flex flex-col gap-2">
+<div class="flex items-center justify-between px-1">
+<h2 class="font-display font-medium text-[13px] tracking-wide text-olive-deep uppercase">Guía Táctica de Alto Impacto</h2>
+<span class="text-[10px] font-semibold tracking-wider text-text-subtle font-sans">PASO A PASO</span>
+</div>
+<article class="p-4 rounded-card-lg bg-white border border-sand-border flex flex-col gap-3.5 shadow-xs">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-full bg-terracotta-light border border-terracotta/20 flex items-center justify-center text-terracotta shrink-0">
+<span class="material-symbols-outlined text-xl" data-icon="warning">warning</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="text-[10px] font-sans font-semibold text-terracotta uppercase tracking-wide">Emergencia Estacional</span>
+<span class="text-[10px] text-text-subtle">• 4 Pasos Críticos</span>
+</div>
+<h3 class="font-display font-medium text-[15px] text-text-main leading-snug mt-0.5">Picadura de Alacrán: Qué SÍ y Qué NO hacer</h3>
+</div>
+</div>
+<!-- Micro Checklist Steps (Pill Style) -->
+<div class="grid grid-cols-2 gap-2 text-[11px]">
+<div class="bg-cream-card p-2.5 rounded-card border border-sand-border/80 flex items-center gap-2">
+<span class="material-symbols-outlined text-olive-sage text-base shrink-0" data-icon="check_circle">check_circle</span>
+<span class="text-text-main font-medium leading-tight">Inmovilizar miembro y calmar</span>
+</div>
+<div class="bg-cream-card p-2.5 rounded-card border border-sand-border/80 flex items-center gap-2">
+<span class="material-symbols-outlined text-terracotta text-base shrink-0" data-icon="cancel">cancel</span>
+<span class="text-text-main font-medium leading-tight">NUNCA succionar ni cortar</span>
+</div>
+</div>
+<!-- Action Button Pill -->
+<button class="w-full py-2.5 px-4 bg-olive-deep hover:bg-olive-primary text-white font-medium text-[13px] rounded-pill flex items-center justify-center gap-2 active:scale-95 transition-all shadow-xs">
+<span>Ver Pasos 1-2-3 (Modo Acción)</span>
+<span class="material-symbols-outlined text-base" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</article>
+</section>
+<!-- 6. Telemetría Comunitaria & Red Mesh Sensor -->
+<section class="p-3 rounded-card bg-white border border-sand-border flex items-center justify-between shadow-xs">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-olive-light flex items-center justify-center text-olive-deep shrink-0">
+<span class="material-symbols-outlined text-[18px]" data-icon="radar">radar</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[12.5px] font-display font-medium text-text-main">Red Mesh Local: Activa</span>
+<span class="text-[10.5px] text-text-muted">14 Nodos comunitarios en rango</span>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-pill bg-olive-light text-olive-deep text-[10.5px] font-semibold tracking-wide border border-olive-sage/20">CONECTADO</span>
+</section>
+</main>
+<!-- 7. Bottom Navigation Dock (Warm Ivory with Olive Pill Indicator) -->
+<nav class="fixed bottom-0 left-0 right-0 max-w-[390px] mx-auto z-50 flex justify-around items-center px-4 py-2 bg-white/95 backdrop-blur-md border-t border-sand-border shadow-lg">
+<!-- SOS Active -->
+<a aria-current="page" class="flex flex-col items-center justify-center bg-olive-deep text-white rounded-pill px-4 py-1.5 min-h-[42px] min-w-[64px] active:scale-95 transition-all shadow-xs" href="#">
+<span class="material-symbols-outlined text-[19px]" data-icon="emergency" style="font-variation-settings: 'FILL' 1;">emergency</span>
+<span class="text-[10px] font-sans font-medium tracking-wide">SOS</span>
+</a>
+<!-- Guías -->
+<a class="flex flex-col items-center justify-center text-text-muted hover:text-olive-deep px-3 py-1 min-h-[42px] min-w-[56px] rounded-full active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="medical_services">medical_services</span>
+<span class="text-[10.5px] font-sans font-medium">Guías</span>
+</a>
+<!-- Directorio -->
+<a class="flex flex-col items-center justify-center text-text-muted hover:text-olive-deep px-3 py-1 min-h-[42px] min-w-[56px] rounded-full active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="contact_phone">contact_phone</span>
+<span class="text-[10.5px] font-sans font-medium">Directorio</span>
+</a>
+<!-- Offline -->
+<a class="flex flex-col items-center justify-center text-text-muted hover:text-olive-deep px-3 py-1 min-h-[42px] min-w-[56px] rounded-full active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="cloud_off">cloud_off</span>
+<span class="text-[10.5px] font-sans font-medium">Offline</span>
+</a>
+</nav>
+</div>
+<!-- Interactive Tactile Logic -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Offline toggle feedback simulation
+    const offlineBtn = document.getElementById('offlineToggleBtn');
+    if (offlineBtn) {
+      offlineBtn.addEventListener('click', () => {
+        if (navigator.vibrate) navigator.vibrate(35);
+      });
+    }
+
+    // SOS Emergency trigger haptic response
+    const sosTrigger = document.getElementById('sosEmergencyTrigger');
+    if (sosTrigger) {
+      sosTrigger.addEventListener('touchstart', () => {
+        if (navigator.vibrate) navigator.vibrate([80, 40, 80]);
+      }, { passive: true });
+    }
+
+    // Search chip interactive filtering simulation
+    const searchInput = document.getElementById('emergencySearchInput');
+    const chips = document.querySelectorAll('.search-chip');
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        if (navigator.vibrate) navigator.vibrate(25);
+        const term = chip.querySelector('span:last-child').textContent.trim();
+        if (searchInput) {
+          searchInput.value = term;
+          searchInput.focus();
+        }
+      });
+    });
+  });
+</script>
+</body></html>

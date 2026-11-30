@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load core_tags %}
+
+{% block title %}Página no encontrada · Kanán{% endblock %}
+
+{% block content %}
+  <section class="fallback-page">
+    <span class="fallback-page__icon">{% icon "search" "icon icon--xl" %}</span>
+    <p class="eyebrow">Error 404</p>
+    <h1>No encontramos esa página</h1>
+    <p>Puede que el enlace esté mal escrito o que el contenido se haya movido. Prueba desde el inicio o busca una guía.</p>
+
+    <div class="fallback-page__actions">
+      <a class="btn btn--blue btn--full" href="{% url 'core:dashboard' %}">
+        {% icon "home" "icon icon--sm" %} Ir al inicio
+      </a>
+      <a class="btn btn--ghost btn--full" href="{% url 'core:guide_list' %}">
+        {% icon "book-open" "icon icon--sm" %} Buscar una guía
+      </a>
+      <a class="btn btn--red btn--full" href="tel:911">
+        {% icon "phone-call" "icon icon--sm" %} Llamar al 911
+      </a>
+    </div>
+  </section>
+{% endblock %}

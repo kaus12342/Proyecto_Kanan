@@ -1,0 +1,28 @@
+{% load core_tags %}<nav class="bottom-nav" aria-label="Navegación principal">
+  <div class="bottom-nav__inner">
+    <a class="nav-item{% if nav_active == 'sos' %} nav-item--active{% endif %}"
+       href="{% url 'core:dashboard' %}"
+       {% if nav_active == 'sos' %}aria-current="page"{% endif %}>
+      {% icon "siren" "icon icon--nav" %}
+      <span>SOS</span>
+    </a>
+    <a class="nav-item{% if nav_active == 'guias' %} nav-item--active{% endif %}"
+       href="{% url 'core:guide_list' %}"
+       {% if nav_active == 'guias' %}aria-current="page"{% endif %}>
+      {% icon "medical-cross" "icon icon--nav" %}
+      <span>Guías</span>
+    </a>
+    <a class="nav-item{% if nav_active == 'directorio' %} nav-item--active{% endif %}"
+       href="{% url 'core:directory' %}"
+       {% if nav_active == 'directorio' %}aria-current="page"{% endif %}>
+      {% icon "phone" "icon icon--nav" %}
+      <span>Directorio</span>
+    </a>
+    <a class="nav-item{% if nav_active == 'offline' %} nav-item--active{% endif %}"
+       href="{% url 'core:offline' %}"
+       {% if nav_active == 'offline' %}aria-current="page"{% endif %}>
+      {% icon "database" "icon icon--nav" %}
+      <span>Offline</span>
+    </a>
+  </div>
+</nav>

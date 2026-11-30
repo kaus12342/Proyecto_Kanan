@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load core_tags %}
+
+{% block title %}Sin conexión · Kanán{% endblock %}
+
+{% block content %}
+  <section class="fallback-page">
+    <span class="fallback-page__icon">{% icon "cloud-off" "icon icon--xl" %}</span>
+    <p class="eyebrow">Sin conexión</p>
+    <h1>Esta página no está guardada</h1>
+    <p>No hay señal y este contenido no se descargó antes. Las páginas que ya visitaste o descargaste siguen disponibles.</p>
+
+    <div class="fallback-page__actions">
+      <a class="btn btn--blue btn--full" href="{% url 'core:dashboard' %}">
+        {% icon "home" "icon icon--sm" %} Ir al inicio
+      </a>
+      <a class="btn btn--ghost btn--full" href="{% url 'core:guide_list' %}">
+        {% icon "book-open" "icon icon--sm" %} Ver guías
+      </a>
+      <a class="btn btn--ghost btn--full" href="{% url 'core:directory' %}">
+        {% icon "phone" "icon icon--sm" %} Directorio local
+      </a>
+    </div>
+
+    <div class="fallback-page__help">
+      {% icon "info" "icon icon--sm" %}
+      <p>Para guardar todo el contenido, abre el <a href="{% url 'core:offline' %}">centro offline</a> cuando tengas señal y pulsa “Descargar contenido”.</p>
+    </div>
+  </section>
+{% endblock %}

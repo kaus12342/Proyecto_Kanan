@@ -1,0 +1,122 @@
+{% load static core_tags humanize %}<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f3ee">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Kanán: guías de primeros auxilios, directorio local y protocolos de emergencia que funcionan sin internet.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Kanán">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>{% block title %}Kanán · Auxilio comunitario{% endblock %}</title>
+
+  <link rel="manifest" href="{% url 'core:web_manifest' %}">
+  <link rel="icon" href="{% static 'core/img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{% static 'core/img/apple-touch-icon.png' %}">
+  <link rel="stylesheet" href="{% static 'core/css/app.css' %}">
+  <style>html{background:#f6f3ee;color-scheme:light}</style>
+  <script>document.documentElement.classList.remove('no-js');</script>
+  <script defer src="{% static 'core/js/config.js' %}"></script>
+  <script defer src="{% static 'core/js/app.js' %}"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="{% url 'core:dashboard' %}">
+        <span class="brand__mark">
+          <img src="{% static 'core/img/logo-mark.svg' %}" alt="" width="44" height="44">
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">
+            <strong>Kanán</strong>
+          </span>
+          <small>Primeros auxilios</small>
+        </span>
+      </a>
+
+      <a class="pill pill--green" href="{% url 'core:offline' %}" id="networkPill" aria-live="polite">
+        <span class="pill__dot"></span>
+        <span id="networkPillText">OFFLINE ACTIVO</span>
+      </a>
+    </header>
+
+    <div class="sync-strip" id="syncStrip">
+      <span class="sync-strip__left">
+        {% icon "cloud-check" "icon icon--sm" %}
+        <span id="cacheStatusText">Base de datos local</span>
+      </span>
+      <span class="sync-strip__right">
+        <span id="cachePercent">0 %</span>
+      </span>
+    </div>
+
+    {% if active_alert %}
+      <aside class="alert-banner alert-banner--{{ active_alert.level }}" role="status">
+        <span class="alert-banner__icon">{% icon "alert-triangle" %}</span>
+        <div class="alert-banner__body">
+          <strong>{{ active_alert.title }}</strong>
+          <p>{{ active_alert.message }}</p>
+          {% if active_alert.link_url and active_alert.link_label %}
+            <a href="{{ active_alert.link_url }}">{{ active_alert.link_label }} {% icon "arrow-right" "icon icon--sm" %}</a>
+          {% endif %}
+        </div>
+      </aside>
+    {% endif %}
+
+    <main class="main" id="main" tabindex="-1">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+      <div class="footer__brand">
+        <span class="footer__mark">
+          <img src="{% static 'core/img/logo-mark.svg' %}" alt="" width="30" height="30">
+        </span>
+        <div>
+          <strong>Kanán</strong>
+          <small>Primeros auxilios y prevención</small>
+        </div>
+      </div>
+      <p class="footer__note">
+        Contenido educativo de primeros auxilios. <strong>No sustituye la valoración de personal de salud.</strong>
+        En una emergencia real, llama al 911.
+      </p>
+      <div class="footer__links">
+        <a href="{% url 'core:offline' %}">Estado offline</a>
+        <span aria-hidden="true">·</span>
+        <span>Actualizado {{ last_content_update|naturaltime_short }}</span>
+        {% if user.is_staff %}
+          <span aria-hidden="true">·</span>
+          <a href="/admin/">Administrar contenido</a>
+        {% endif %}
+      </div>
+    </footer>
+  </div>
+
+  {% include "partials/bottom_nav.html" %}
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="dialog" id="callDialog" aria-labelledby="callDialogTitle">
+    <div class="dialog__card">
+      <span class="dialog__icon">{% icon "siren" %}</span>
+      <h2 id="callDialogTitle">¿Llamar a emergencias?</h2>
+      <p>Se marcará al <strong id="dialogNumber">911</strong>. Confirma solo si es una emergencia real.</p>
+      <div class="dialog__actions">
+        <button class="btn btn--ghost" type="button" data-close-dialog>Cancelar</button>
+        <a class="btn btn--red" href="tel:911" id="dialogCall">Llamar ahora</a>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript>
+    <div class="noscript-note">
+      El contenido se puede leer sin JavaScript. Para instalar la app y guardar las guías sin conexión, actívalo en tu navegador.
+    </div>
+  </noscript>
+</body>
+</html>
